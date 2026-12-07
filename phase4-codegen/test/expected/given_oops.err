@@ -1,0 +1,8 @@
+IR error: Line 30: inheritance ('newCheck : check') is not supported by this compiler
+IR error: Line 36: 'new' is not supported by this compiler; use malloc / calloc
+IR error: Line 37: 'new' is not supported by this compiler; use malloc / calloc
+IR error: Line 38: 'new' is not supported by this compiler; use malloc / calloc
+IR error: Line 39: function pointers ('func_ptr') are not supported by this compiler
+IR error: Line 41: '&setA': function pointers are not supported by this compiler
+IR error: Line 42: called object is not a function
+Errors found in test/given_oops.c; no code generated.

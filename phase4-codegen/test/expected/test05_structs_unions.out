@@ -1,0 +1,10 @@
+points: (3,4) (13,24) origin (0,0)
+rect box area 40
+copy: 5, original: 1
+topper Bala 91.67
+global Ravi 80.0
+via pointer: Chitra 100
+union: DCBA size 4
+union float: 1.50
+enum: 0 5 6, typedef: 11
+sizes: 8 24 32

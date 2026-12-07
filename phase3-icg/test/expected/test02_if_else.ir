@@ -1,0 +1,65 @@
+# Three Address Code generated from test02_if_else.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== FUNCTION int classify(int n) ===
+  symbol table:
+    name          kind   type                  width  offset
+    n             param  int                   4      0
+    kind          local  int                   4      4
+    frame size: 8 bytes
+  code:
+     1:  if n < 0 goto 3
+     2:  goto 5
+     3:  kind = -1
+     4:  goto 16
+     5:  if n == 0 goto 7
+     6:  goto 9
+     7:  kind = 0
+     8:  goto 16
+     9:  if n > 0 goto 11
+    10:  goto 15
+    11:  if n < 10 goto 13
+    12:  goto 15
+    13:  kind = 1
+    14:  goto 16
+    15:  kind = 2
+    16:  return kind
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    x             local  int                   4      0
+    y             local  int                   4      4
+    z             local  int                   4      8
+    t1            temp   int                   4      12
+    t2            temp   int                   4      16
+    frame size: 20 bytes
+  code:
+     1:  x = 7
+     2:  y = 0
+     3:  z = 3
+     4:  if x > 5 goto 6
+     5:  goto 7
+     6:  y = 1
+     7:  if x > 5 goto 9
+     8:  goto 11
+     9:  if z < 2 goto 13
+    10:  goto 11
+    11:  if y != 0 goto 15
+    12:  goto 13
+    13:  y = 2
+    14:  goto 20
+    15:  if z != 0 goto 17
+    16:  goto 19
+    17:  y = 3
+    18:  goto 20
+    19:  y = 4
+    20:  if x == 7 goto 23
+    21:  goto 22
+    22:  y = 5
+    23:  param x
+    24:  t1 = call classify, 1
+    25:  t2 = t1 + y
+    26:  return t2
+

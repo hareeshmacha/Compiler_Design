@@ -2,14 +2,29 @@
 *.o
 *.exe
 lexer
+parser
+icg
+compiler
 
-# Flex auto-generated files
+# Flex / Bison auto-generated files (keep pre-generated fallbacks in src/generated/)
 lex.yy.cpp
 lex.yy.c
+parser.tab.cpp
+parser.tab.hpp
+!**/src/generated/lex.yy.cpp
+!**/src/generated/parser.tab.cpp
+!**/src/generated/parser.tab.hpp
 
-# Build directories
+# Build and test output directories
 obj/
-phase1-lexer/test/output/
+output/
+test/output/
+test/result.txt
+
+# Archives & simulator binaries
+*.zip
+*.tar
+*.jar
 
 # OS and Editor files
 .DS_Store

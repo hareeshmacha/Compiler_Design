@@ -1,0 +1,8 @@
+balance 500 after 4 transactions (0 1)
+report: balance 500, 4 transactions
+savings 1001 (2)
+account via pointer 30
+group total 32
+dot 8.00, u = (3.0, 4.0), zero = (0.0, 0.0)
+counters 10 11 12
+through pointer: 13

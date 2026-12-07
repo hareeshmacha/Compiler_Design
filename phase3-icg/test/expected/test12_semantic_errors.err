@@ -1,0 +1,26 @@
+IR error: Line 11: inheritance ('Derived : Base') is not supported by this compiler
+IR error: Line 23: static class members are not supported by this compiler
+IR error: Line 25: constructors with arguments are not supported by this compiler (only Old())
+IR error: Line 26: constructor initializer lists are not supported by this compiler
+IR error: Line 27: destructors ('~Old') are not supported by this compiler
+IR error: Line 28: friend functions and friend classes are not supported by this compiler
+IR error: Line 34: 'return' with no value in a function returning int
+IR error: Line 40: no constructor of Secret takes 1 argument(s)
+IR error: Line 41: 'code' is private in class Secret
+IR error: Line 42: 'undefinedVar' was not declared
+IR error: Line 43: struct Pair has no member named 'third'
+IR error: Line 44: 'square' expects 1 argument(s), 2 given
+IR error: Line 45: 'new' is not supported by this compiler; use malloc / calloc
+IR error: Line 46: 'delete' is not supported by this compiler; use free
+IR error: Line 47: file manipulation ('FILE') is not supported by this compiler
+IR error: Line 47: file manipulation ('fopen') is not supported by this compiler
+IR error: Line 48: function pointers ('op') are not supported by this compiler
+IR error: Line 48: 'square' is a function: function pointers are not supported by this compiler
+IR error: Line 49: 'break' outside a loop or switch
+IR error: Line 51: invalid assignment: cannot store int in pointer char* without a cast
+IR error: Line 52: invalid assignment: cannot store a pointer (int*) in int without a cast
+IR error: Line 53: redeclaration of 'y' in the same scope
+IR error: Line 54: called object is not a function
+IR error: Line 56: assignment of read-only variable 'LIMIT'
+IR error: Line 50: label 'nowhere' used but not defined in main
+Errors found in test/test12_semantic_errors.c; no intermediate code generated.

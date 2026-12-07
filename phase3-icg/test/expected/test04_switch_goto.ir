@@ -1,0 +1,79 @@
+# Three Address Code generated from test04_switch_goto.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== FUNCTION int grade(int marks) ===
+  symbol table:
+    name          kind   type                  width  offset
+    marks         param  int                   4      0
+    g             local  int                   4      4
+    t1            temp   int                   4      8
+    t2            temp   int                   4      12
+    t3            temp   int                   4      16
+    frame size: 20 bytes
+  code:
+     1:  t1 = marks / 10
+     2:  t2 = t1
+     3:  goto 14
+     4:  g = 1
+     5:  goto 20
+     6:  g = 2
+     7:  goto 20
+     8:  g = 3
+     9:  t3 = g + 1
+    10:  g = t3
+    11:  goto 20
+    12:  g = 5
+    13:  goto 20
+    14:  if t2 == 10 goto 4
+    15:  if t2 == 9 goto 4
+    16:  if t2 == 8 goto 6
+    17:  if t2 == 7 goto 8
+    18:  if t2 == 6 goto 9
+    19:  goto 12
+    20:  return g
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    i             local  int                   4      0
+    total         local  int                   4      4
+    t1            temp   int                   4      8
+    t2            temp   int                   4      12
+    t3            temp   int                   4      16
+    t4            temp   int                   4      20
+    t5            temp   int                   4      24
+    t6            temp   int                   4      28
+    frame size: 32 bytes
+  code:
+     1:  i = 0
+     2:  total = 0
+     3:  goto 4
+     4:  t1 = i
+     5:  goto 14
+     6:  t2 = total + 1
+     7:  total = t2
+     8:  goto 17
+     9:  t3 = total + 2
+    10:  total = t3
+    11:  goto 17
+    12:  goto 17
+    13:  goto 17
+    14:  if t1 == 0 goto 6
+    15:  if t1 == 1 goto 9
+    16:  goto 12
+    17:  t4 = i + 1
+    18:  i = t4
+    19:  if i == 3 goto 21
+    20:  goto 3
+    21:  goto 23
+    22:  goto 3
+    23:  param 85
+    24:  t5 = call grade, 1
+    25:  t6 = total + t5
+    26:  total = t6
+    27:  if total < 0 goto 29
+    28:  goto 30
+    29:  goto 23
+    30:  return total
+

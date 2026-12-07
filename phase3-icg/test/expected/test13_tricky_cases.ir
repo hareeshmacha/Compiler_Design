@@ -1,0 +1,270 @@
+# Three Address Code generated from test13_tricky_cases.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== RECORD LAYOUTS ===
+struct S   (size 16, align 8)
+    a             int                   offset   0
+    b             char                  offset   4
+    c             double                offset   8
+
+=== GLOBAL / STATIC DATA ===
+    name              kind    type                  width  initial value
+    greeting          global  char[4]               4      "hey"
+    motto             global  char*                 4      "yo"
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    i             local  int                   4      0
+    k             local  int                   4      4
+    t1            temp   int                   4      8
+    t2            temp   int                   4      12
+    a             local  int[4]                16     16
+    j             local  int                   4      32
+    t3            temp   int                   4      36
+    t4            temp   int                   4      40
+    t5            temp   int                   4      44
+    t6            temp   int                   4      48
+    t7            temp   int                   4      52
+    t8            temp   int                   4      56
+    t9            temp   int                   4      60
+    s             local  struct S              16     64
+    t10           temp   int                   4      80
+    t11           temp   int                   4      84
+    p             local  int*                  4      88
+    t12           temp   int*                  4      92
+    t13           temp   int*                  4      96
+    t14           temp   int                   4      100
+    t15           temp   int                   4      104
+    t16           temp   int                   4      108
+    t17           temp   int                   4      112
+    t18           temp   int                   4      116
+    t19           temp   int                   4      120
+    t20           temp   int                   4      124
+    t21           temp   int                   4      128
+    t22           temp   int                   4      132
+    t23           temp   int                   4      136
+    t24           temp   int                   4      140
+    n3            local  int                   4      144
+    t25           temp   int                   4      148
+    t26           temp   int                   4      152
+    q             local  int*                  4      156
+    t27           temp   int*                  4      160
+    t28           temp   int*                  4      164
+    t29           temp   int                   4      168
+    t30           temp   int*                  4      172
+    t31           temp   int*                  4      176
+    t32           temp   int*                  4      180
+    t33           temp   int                   4      184
+    t34           temp   int                   4      188
+    t35           temp   int*                  4      192
+    t36           temp   int*                  4      196
+    t37           temp   int                   4      200
+    t38           temp   int                   4      204
+    total         local  int                   4      208
+    n             local  int                   4      212
+    t39           temp   int                   4      216
+    t40           temp   int                   4      220
+    n.1           local  int                   4      224
+    t41           temp   int                   4      228
+    t42           temp   int                   4      232
+    x             local  int                   4      236
+    x.1           local  int                   4      240
+    t43           temp   int                   4      244
+    t44           temp   int                   4      248
+    t45           temp   int                   4      252
+    c             local  char                  1      256
+    r             local  int                   4      260
+    t46           temp   int                   4      264
+    t47           temp   int                   4      268
+    t48           temp   int                   4      272
+    m             local  int                   4      276
+    n.2           local  int                   4      280
+    t49           temp   int                   4      284
+    t50           temp   int                   4      288
+    t51           temp   int                   4      292
+    t52           temp   int                   4      296
+    t53           temp   int                   4      300
+    t54           temp   int                   4      304
+    t55           temp   char*                 4      308
+    t56           temp   char                  1      312
+    t57           temp   int                   4      316
+    f             local  float                 4      320
+    t58           temp   float                 4      324
+    third         local  double                8      328
+    t59           temp   double                8      336
+    t60           temp   float                 4      344
+    t61           temp   double                8      352
+    t62           temp   float                 4      360
+    t63           temp   int                   4      364
+    t64           temp   int                   4      368
+    frame size: 372 bytes
+  code:
+     1:  i = 5
+     2:  t1 = i
+     3:  t2 = i + 1
+     4:  i = t2
+     5:  k = t1
+     6:  a[0] = 1
+     7:  a[4] = 2
+     8:  a[8] = 3
+     9:  a[12] = 4
+    10:  j = 1
+    11:  t3 = j
+    12:  t4 = j + 1
+    13:  j = t4
+    14:  t5 = t3 * 4
+    15:  a[t5] = 9
+    16:  t6 = a[8]
+    17:  t7 = t6 + 1
+    18:  a[8] = t7
+    19:  t8 = a[0]
+    20:  t9 = t8 - 1
+    21:  a[0] = t9
+    22:  s[0] = 1
+    23:  t10 = s[0]
+    24:  t11 = t10 + 1
+    25:  s[0] = t11
+    26:  t12 = &a
+    27:  t13 = t12 + 12
+    28:  p = t13
+    29:  t14 = *p
+    30:  t15 = t14 + 1
+    31:  *p = t15
+    32:  t16 = *p
+    33:  t17 = t16 + 1
+    34:  *p = t17
+    35:  t18 = a[0]
+    36:  t19 = a[4]
+    37:  t20 = a[8]
+    38:  t21 = a[12]
+    39:  t22 = s[0]
+    40:  param "%d %d %d %d %d %d %d %d\n"
+    41:  param k
+    42:  param i
+    43:  param j
+    44:  param t18
+    45:  param t19
+    46:  param t20
+    47:  param t21
+    48:  param t22
+    49:  t23 = call printf, 9
+    50:  param "%d %d %d\n"
+    51:  param 4
+    52:  param 1
+    53:  param 16
+    54:  t24 = call printf, 4
+    55:  n3 = 3
+    56:  t25 = 4 * n3
+    57:  param "%d %d %d\n"
+    58:  param 5
+    59:  param t25
+    60:  param 0
+    61:  t26 = call printf, 4
+    62:  t27 = &a
+    63:  q = t27
+    64:  t28 = q + 8
+    65:  t29 = *t28
+    66:  t30 = &a
+    67:  t31 = t30 + 12
+    68:  t32 = &a
+    69:  t33 = t31 - t32
+    70:  t34 = t33 / 4
+    71:  t35 = &a
+    72:  t36 = t35 + 4
+    73:  t37 = *t36
+    74:  param "%d %d %d\n"
+    75:  param t29
+    76:  param t34
+    77:  param t37
+    78:  t38 = call printf, 4
+    79:  total = 0
+    80:  n = 0
+    81:  if n < 3 goto 83
+    82:  goto 88
+    83:  t39 = total + n
+    84:  total = t39
+    85:  t40 = n + 1
+    86:  n = t40
+    87:  goto 81
+    88:  n.1 = 0
+    89:  if n.1 < 2 goto 91
+    90:  goto 96
+    91:  t41 = total + 10
+    92:  total = t41
+    93:  t42 = n.1 + 1
+    94:  n.1 = t42
+    95:  goto 89
+    96:  x = 2
+    97:  x.1 = 3
+    98:  t43 = x.1 + 1
+    99:  x.1 = t43
+   100:  t44 = total + x.1
+   101:  total = t44
+   102:  param "%d %d\n"
+   103:  param total
+   104:  param x
+   105:  t45 = call printf, 3
+   106:  c = 'b'
+   107:  r = 0
+   108:  t46 = c
+   109:  goto 115
+   110:  r = 1
+   111:  goto 118
+   112:  r = 2
+   113:  goto 118
+   114:  goto 118
+   115:  if t46 == 97 goto 110
+   116:  if t46 == 98 goto 112
+   117:  goto 118
+   118:  t47 = 7
+   119:  goto 125
+   120:  t48 = r + 100
+   121:  r = t48
+   122:  goto 128
+   123:  r = 0
+   124:  goto 128
+   125:  if t47 == 7 goto 120
+   126:  if t47 == -1 goto 123
+   127:  goto 128
+   128:  m = 0
+   129:  n.2 = 10
+   130:  if m < n.2 goto 132
+   131:  goto 139
+   132:  t49 = m
+   133:  t50 = m + 1
+   134:  m = t50
+   135:  t51 = n.2
+   136:  t52 = n.2 - 1
+   137:  n.2 = t52
+   138:  goto 130
+   139:  param "%d %d %d\n"
+   140:  param r
+   141:  param m
+   142:  param n.2
+   143:  t53 = call printf, 4
+   144:  param "tab:\t| backslash:\\ | quote:\" |\n"
+   145:  t54 = call printf, 1
+   146:  t55 = &greeting
+   147:  t56 = greeting[1]
+   148:  param "%s %s %c\n"
+   149:  param t55
+   150:  param motto
+   151:  param t56
+   152:  t57 = call printf, 4
+   153:  t58 = (float) 3.5
+   154:  f = t58
+   155:  t59 = 1.0 / 3.0
+   156:  third = t59
+   157:  t60 = f / 2.0
+   158:  t61 = (double) t60
+   159:  t62 = f * 3.0
+   160:  t63 = (int) t62
+   161:  param "%.2f %.4f %d\n"
+   162:  param t61
+   163:  param third
+   164:  param t63
+   165:  t64 = call printf, 4
+   166:  return 0
+

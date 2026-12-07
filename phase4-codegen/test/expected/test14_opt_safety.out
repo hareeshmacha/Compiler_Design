@@ -1,0 +1,11 @@
+through pointer: 9
+through call: 12
+global: 2 12
+loop: sum 45 k 48
+copy: 20 10
+unsigned: 500000000 0 -1 -3
+signed * 2^k: -56 112
+array: 41
+not nan
+flag 3
+char wrap: 9

@@ -1,0 +1,314 @@
+# Three Address Code generated from test14_c_features.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== RECORD LAYOUTS ===
+struct Line   (size 20, align 4)
+    a             struct Point          offset   0
+    b             struct Point          offset   8
+    tag           char[4]               offset  16
+struct Packet   (size 16, align 4)
+    kind          int                   offset   0
+    <anon>        struct <anonymous>    offset   4
+    tail          short                 offset  12
+struct Point   (size 8, align 4)
+    x             int                   offset   0
+    y             int                   offset   4
+struct <anonymous>   (size 8, align 4)
+    word          int                   offset   0
+    bytes         char[4]               offset   4
+
+=== GLOBAL / STATIC DATA ===
+    name              kind    type                  width  initial value
+    table             global  int[6]                24     {0, 7, 0, 0, 9, 0}
+
+=== FUNCTION int pick_i(int v) ===
+  symbol table:
+    name          kind   type                  width  offset
+    v             param  int                   4      0
+    frame size: 4 bytes
+  code:
+     1:  return 1
+
+=== FUNCTION int pick_d(double v) ===
+  symbol table:
+    name          kind   type                  width  offset
+    v             param  double                8      0
+    frame size: 8 bytes
+  code:
+     1:  return 2
+
+=== FUNCTION int pick_pc(char* s) ===
+  symbol table:
+    name          kind   type                  width  offset
+    s             param  char*                 4      0
+    frame size: 4 bytes
+  code:
+     1:  return 3
+
+=== FUNCTION int pick_ii(int a, int b) ===
+  symbol table:
+    name          kind   type                  width  offset
+    a             param  int                   4      0
+    b             param  int                   4      4
+    frame size: 8 bytes
+  code:
+     1:  return 4
+
+=== FUNCTION int& element(int* a, int i) ===
+  symbol table:
+    name          kind   type                  width  offset
+    a             param  int*                  4      0
+    i             param  int                   4      4
+    t1            temp   int                   4      8
+    t2            temp   int*                  4      12
+    frame size: 16 bytes
+  code:
+     1:  t1 = i * 4
+     2:  t2 = a + t1
+     3:  return t2
+
+=== FUNCTION int& larger(int& a, int& b) ===
+  symbol table:
+    name          kind   type                  width  offset
+    a             param  int&                  4      0
+    b             param  int&                  4      4
+    t1            temp   int                   4      8
+    t2            temp   int                   4      12
+    t3            temp   int*                  4      16
+    frame size: 20 bytes
+  code:
+     1:  t1 = *a
+     2:  t2 = *b
+     3:  if t1 > t2 goto 5
+     4:  goto 7
+     5:  t3 = a
+     6:  goto 8
+     7:  t3 = b
+     8:  return t3
+
+=== FUNCTION double half(double& v) ===
+  symbol table:
+    name          kind   type                  width  offset
+    v             param  double&               4      0
+    t1            temp   double                8      8
+    t2            temp   double                8      16
+    frame size: 24 bytes
+  code:
+     1:  t1 = *v
+     2:  t2 = t1 / 2.0
+     3:  return t2
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    big           local  long long             8      0
+    t1            temp   long long             8      8
+    t2            temp   long long             8      16
+    huge          local  unsigned long long    8      24
+    us            local  unsigned short        2      32
+    t3            temp   unsigned short        2      34
+    u             local  unsigned int          4      36
+    t4            temp   unsigned long long    8      40
+    t5            temp   unsigned int          4      48
+    t6            temp   int                   4      52
+    t7            temp   int                   4      56
+    t8            temp   int                   4      60
+    t9            temp   int                   4      64
+    p             local  struct Point          8      68
+    ln            local  struct Line           20     76
+    k             local  struct Packet         16     96
+    zero          local  struct Point          8      112
+    t10           temp   int                   4      120
+    t11           temp   int                   4      124
+    t12           temp   int                   4      128
+    t13           temp   int                   4      132
+    t14           temp   char*                 4      136
+    t15           temp   char*                 4      140
+    t16           temp   int                   4      144
+    t17           temp   int                   4      148
+    t18           temp   char                  1      152
+    t19           temp   short                 2      154
+    t20           temp   int                   4      156
+    t21           temp   int                   4      160
+    t22           temp   int                   4      164
+    t23           temp   int                   4      168
+    t24           temp   int                   4      172
+    t25           temp   int                   4      176
+    t26           temp   int                   4      180
+    t27           temp   int                   4      184
+    t28           temp   int                   4      188
+    text          local  char[4]               4      192
+    t29           temp   int                   4      196
+    t30           temp   int                   4      200
+    t31           temp   char*                 4      204
+    t32           temp   int                   4      208
+    t33           temp   int                   4      212
+    t34           temp   int                   4      216
+    t35           temp   int                   4      220
+    data          local  int[3]                12     224
+    x             local  int                   4      236
+    y             local  int                   4      240
+    t36           temp   int*                  4      244
+    t37           temp   int&                  4      248
+    t38           temp   int*                  4      252
+    t39           temp   int&                  4      256
+    t40           temp   int                   4      260
+    t41           temp   int                   4      264
+    t42           temp   int*                  4      268
+    t43           temp   int*                  4      272
+    t44           temp   int&                  4      276
+    t45           temp   int                   4      280
+    t46           temp   int                   4      284
+    t47           temp   double                8      288
+    t48           temp   double*               4      296
+    t49           temp   double                8      304
+    t50           temp   int                   4      312
+    frame size: 316 bytes
+  code:
+     1:  big = 100000
+     2:  t1 = big * big
+     3:  t2 = t1 + 7
+     4:  big = t2
+     5:  huge = 18000000000000000000
+     6:  us = 65535
+     7:  t3 = us + 1
+     8:  us = t3
+     9:  u = 4294967295
+    10:  t4 = huge / 10
+    11:  t5 = u + 2
+    12:  param "%lld %llu %d %u\n"
+    13:  param big
+    14:  param t4
+    15:  param us
+    16:  param t5
+    17:  t6 = call printf, 5
+    18:  goto 21
+    19:  t7 = 1
+    20:  goto 22
+    21:  t7 = 0
+    22:  goto 23
+    23:  t8 = 1
+    24:  goto 26
+    25:  t8 = 0
+    26:  param "%d %d %d\n"
+    27:  param t7
+    28:  param 65
+    29:  param t8
+    30:  t9 = call printf, 4
+    31:  p[0] = 1
+    32:  p[4] = 2
+    33:  ln[0] = 1
+    34:  ln[4] = 2
+    35:  ln[8] = 3
+    36:  ln[12] = 4
+    37:  ln[16] = 'a'
+    38:  ln[17] = 'b'
+    39:  ln[18] = '\0'
+    40:  ln[19] = 0
+    41:  k[0] = 1
+    42:  k[4] = 16909060
+    43:  k[8] = 0
+    44:  k[9] = 0
+    45:  k[10] = 0
+    46:  k[11] = 0
+    47:  k[12] = 9
+    48:  zero[0] = 0
+    49:  zero[4] = 0
+    50:  k[9] = 'x'
+    51:  t10 = p[0]
+    52:  t11 = p[4]
+    53:  t12 = ln[4]
+    54:  t13 = ln[8]
+    55:  t14 = &ln
+    56:  t15 = t14 + 16
+    57:  t16 = k[0]
+    58:  t17 = k[4]
+    59:  t18 = k[9]
+    60:  t19 = k[12]
+    61:  t20 = zero[0]
+    62:  t21 = zero[4]
+    63:  t22 = t20 + t21
+    64:  param "%d %d | %d %d %s | %d %d %c %d | %d\n"
+    65:  param t10
+    66:  param t11
+    67:  param t12
+    68:  param t13
+    69:  param t15
+    70:  param t16
+    71:  param t17
+    72:  param t18
+    73:  param t19
+    74:  param t22
+    75:  t23 = call printf, 11
+    76:  t24 = table[0]
+    77:  t25 = table[4]
+    78:  t26 = table[16]
+    79:  t27 = table[8]
+    80:  param "%d %d %d %d\n"
+    81:  param t24
+    82:  param t25
+    83:  param t26
+    84:  param t27
+    85:  t28 = call printf, 5
+    86:  text[0] = 'a'
+    87:  text[1] = 'b'
+    88:  text[2] = 'c'
+    89:  text[3] = '\0'
+    90:  param 1
+    91:  t29 = call pick_i, 1
+    92:  param 2.5
+    93:  t30 = call pick_d, 1
+    94:  t31 = &text
+    95:  param t31
+    96:  t32 = call pick_pc, 1
+    97:  param 1
+    98:  param 2
+    99:  t33 = call pick_ii, 2
+   100:  param 'c'
+   101:  t34 = call pick_i, 1
+   102:  param "%d %d %d %d %d\n"
+   103:  param t29
+   104:  param t30
+   105:  param t32
+   106:  param t33
+   107:  param t34
+   108:  t35 = call printf, 6
+   109:  data[0] = 5
+   110:  data[4] = 6
+   111:  data[8] = 7
+   112:  x = 3
+   113:  y = 8
+   114:  t36 = &data
+   115:  param t36
+   116:  param 1
+   117:  t37 = call element, 2
+   118:  *t37 = 60
+   119:  t38 = &data
+   120:  param t38
+   121:  param 2
+   122:  t39 = call element, 2
+   123:  t40 = *t39
+   124:  t41 = t40 + 1
+   125:  *t39 = t41
+   126:  t42 = &x
+   127:  t43 = &y
+   128:  param t42
+   129:  param t43
+   130:  t44 = call larger, 2
+   131:  *t44 = 0
+   132:  t45 = data[4]
+   133:  t46 = data[8]
+   134:  t47 = 5.0
+   135:  t48 = &t47
+   136:  param t48
+   137:  t49 = call half, 1
+   138:  param "%d %d %d %d %.2f\n"
+   139:  param t45
+   140:  param t46
+   141:  param x
+   142:  param y
+   143:  param t49
+   144:  t50 = call printf, 6
+   145:  return 0
+

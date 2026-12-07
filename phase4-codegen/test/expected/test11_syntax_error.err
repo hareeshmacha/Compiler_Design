@@ -1,0 +1,6 @@
+Syntax error on line 5: syntax error near 'int'
+Syntax error on line 6: syntax error near 'if'
+Syntax error on line 8: syntax error near '}'
+Syntax error on line 9: syntax error near 'return'
+Syntax error on line 10: syntax error near '}'
+Errors found in test/test11_syntax_error.c; no code generated.

@@ -1,0 +1,5 @@
+IR error: Line 3: function pointers ('f') are not supported by this compiler
+IR error: Line 3: called object is not a function
+IR error: Line 5: 'add' is a function: function pointers are not supported by this compiler
+IR error: Line 6: 'mul' is a function: function pointers are not supported by this compiler
+Errors found in test/given_funcPtr.c; no code generated.

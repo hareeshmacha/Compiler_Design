@@ -1,0 +1,145 @@
+# Three Address Code generated from test01_expressions.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    a             local  int                   4      0
+    b             local  int                   4      4
+    c             local  int                   4      8
+    f             local  float                 4      12
+    d             local  double                8      16
+    t1            temp   int                   4      24
+    t2            temp   int                   4      28
+    t3            temp   int                   4      32
+    t4            temp   int                   4      36
+    t5            temp   int                   4      40
+    t6            temp   int                   4      44
+    t7            temp   int                   4      48
+    t8            temp   int                   4      52
+    t9            temp   int                   4      56
+    t10           temp   int                   4      60
+    t11           temp   int                   4      64
+    t12           temp   int                   4      68
+    t13           temp   int                   4      72
+    t14           temp   int                   4      76
+    t15           temp   int                   4      80
+    t16           temp   int                   4      84
+    t17           temp   int                   4      88
+    t18           temp   int                   4      92
+    t19           temp   int                   4      96
+    t20           temp   int                   4      100
+    t21           temp   int                   4      104
+    t22           temp   int                   4      108
+    t23           temp   int                   4      112
+    t24           temp   int                   4      116
+    t25           temp   int                   4      120
+    t26           temp   int                   4      124
+    t27           temp   int                   4      128
+    t28           temp   int                   4      132
+    t29           temp   int                   4      136
+    t30           temp   int                   4      140
+    t31           temp   int                   4      144
+    t32           temp   int                   4      148
+    t33           temp   int                   4      152
+    t34           temp   int                   4      156
+    t35           temp   float                 4      160
+    t36           temp   float                 4      164
+    t37           temp   double                8      168
+    t38           temp   double                8      176
+    t39           temp   int                   4      184
+    t40           temp   int                   4      188
+    t41           temp   int                   4      192
+    t42           temp   int                   4      196
+    frame size: 200 bytes
+  code:
+     1:  a = 10
+     2:  b = 3
+     3:  t1 = b * 2
+     4:  t2 = a + t1
+     5:  t3 = a - b
+     6:  t4 = t3 / 2
+     7:  t5 = t4 % 3
+     8:  t6 = t2 - t5
+     9:  c = t6
+    10:  t7 = - a
+    11:  t8 = ~ b
+    12:  t9 = t7 + t8
+    13:  c = t9
+    14:  t10 = a & b
+    15:  t11 = a ^ b
+    16:  t12 = t10 | t11
+    17:  c = t12
+    18:  t13 = a << 2
+    19:  t14 = t13 >> 1
+    20:  c = t14
+    21:  t15 = c + 5
+    22:  c = t15
+    23:  t16 = c - 1
+    24:  c = t16
+    25:  t17 = c * 2
+    26:  c = t17
+    27:  t18 = c / 3
+    28:  c = t18
+    29:  t19 = c % 4
+    30:  c = t19
+    31:  t20 = c << 1
+    32:  c = t20
+    33:  t21 = c >> 1
+    34:  c = t21
+    35:  t22 = c & 7
+    36:  c = t22
+    37:  t23 = c | 8
+    38:  c = t23
+    39:  t24 = c ^ 1
+    40:  c = t24
+    41:  t25 = a + 1
+    42:  a = t25
+    43:  t26 = a + 1
+    44:  a = t26
+    45:  t27 = b - 1
+    46:  b = t27
+    47:  t28 = b - 1
+    48:  b = t28
+    49:  t29 = a
+    50:  t30 = a + 1
+    51:  a = t30
+    52:  t31 = b - 1
+    53:  b = t31
+    54:  t32 = t29 + t31
+    55:  c = t32
+    56:  if a < b goto 58
+    57:  goto 60
+    58:  t33 = 1
+    59:  goto 61
+    60:  t33 = 0
+    61:  c = t33
+    62:  if a == b goto 68
+    63:  goto 64
+    64:  if a != 0 goto 66
+    65:  goto 70
+    66:  if b >= 5 goto 70
+    67:  goto 68
+    68:  t34 = 1
+    69:  goto 71
+    70:  t34 = 0
+    71:  c = t34
+    72:  t35 = (float) a
+    73:  t36 = t35 / 2.0
+    74:  f = t36
+    75:  t37 = (double) f
+    76:  t38 = t37 * 1.5
+    77:  d = t38
+    78:  t39 = (int) d
+    79:  t40 = (int) f
+    80:  t41 = t39 + t40
+    81:  c = t41
+    82:  if a > b goto 84
+    83:  goto 86
+    84:  t42 = a
+    85:  goto 87
+    86:  t42 = b
+    87:  c = t42
+    88:  return c
+

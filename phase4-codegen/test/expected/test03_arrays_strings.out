@@ -1,0 +1,10 @@
+sorted: 3 7 11 19 25 42  total 107
+trace 15, tr[0][2] = 7, m[2][0] = 7
+cube: 123 12 100
+partial: 2 0 0
+compiler has 8 letters, compiler-design has 15
+strcmp: 1 1 1
+reversed: relipmoc
+vowels: 5
+names: ant Bee cat a
+upper: COMPILER

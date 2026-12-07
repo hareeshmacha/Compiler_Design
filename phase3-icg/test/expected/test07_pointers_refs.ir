@@ -1,0 +1,117 @@
+# Three Address Code generated from test07_pointers_refs.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== FUNCTION void swap(int& a, int& b) ===
+  symbol table:
+    name          kind   type                  width  offset
+    a             param  int&                  4      0
+    b             param  int&                  4      4
+    t             local  int                   4      8
+    t1            temp   int                   4      12
+    t2            temp   int                   4      16
+    frame size: 20 bytes
+  code:
+     1:  t1 = *a
+     2:  t = t1
+     3:  t2 = *b
+     4:  *a = t2
+     5:  *b = t
+     6:  return
+
+=== FUNCTION void setThroughPointer(int* p, int v) ===
+  symbol table:
+    name          kind   type                  width  offset
+    p             param  int*                  4      0
+    v             param  int                   4      4
+    frame size: 8 bytes
+  code:
+     1:  *p = v
+     2:  return
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    x             local  int                   4      0
+    y             local  int                   4      4
+    p             local  int*                  4      8
+    t1            temp   int*                  4      12
+    pp            local  int**                 4      16
+    t2            temp   int**                 4      20
+    ppp           local  int***                4      24
+    t3            temp   int***                4      28
+    arr           local  int[4]                16     32
+    q             local  int*                  4      48
+    t4            temp   int*                  4      52
+    t5            temp   int*                  4      56
+    t6            temp   int**                 4      60
+    t7            temp   int*                  4      64
+    t8            temp   int*                  4      68
+    t9            temp   int*                  4      72
+    t10           temp   int                   4      76
+    t11           temp   int*                  4      80
+    t12           temp   int*                  4      84
+    t13           temp   int                   4      88
+    t14           temp   int                   4      92
+    gap           local  int                   4      96
+    t15           temp   int*                  4      100
+    t16           temp   int                   4      104
+    t17           temp   int                   4      108
+    r             local  int&                  4      112
+    t18           temp   int*                  4      116
+    t19           temp   int*                  4      120
+    t20           temp   int*                  4      124
+    t21           temp   int*                  4      128
+    t22           temp   int                   4      132
+    frame size: 136 bytes
+  code:
+     1:  x = 5
+     2:  y = 9
+     3:  t1 = &x
+     4:  p = t1
+     5:  t2 = &p
+     6:  pp = t2
+     7:  t3 = &pp
+     8:  ppp = t3
+     9:  arr[0] = 10
+    10:  arr[4] = 20
+    11:  arr[8] = 30
+    12:  arr[12] = 40
+    13:  t4 = &arr
+    14:  q = t4
+    15:  *p = 6
+    16:  t5 = *pp
+    17:  *t5 = 7
+    18:  t6 = *ppp
+    19:  t7 = *t6
+    20:  *t7 = 8
+    21:  t8 = q + 8
+    22:  q = t8
+    23:  *q = 35
+    24:  t9 = q + 4
+    25:  q = t9
+    26:  t10 = *q
+    27:  t11 = &arr
+    28:  t12 = t11 + 4
+    29:  t13 = *t12
+    30:  t14 = t10 + t13
+    31:  y = t14
+    32:  t15 = &arr
+    33:  t16 = q - t15
+    34:  t17 = t16 / 4
+    35:  gap = t17
+    36:  t18 = &x
+    37:  r = t18
+    38:  *r = 100
+    39:  t19 = &x
+    40:  t20 = &y
+    41:  param t19
+    42:  param t20
+    43:  call swap, 2
+    44:  t21 = &arr
+    45:  param t21
+    46:  param gap
+    47:  call setThroughPointer, 2
+    48:  t22 = x + y
+    49:  return t22
+

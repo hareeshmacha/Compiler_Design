@@ -1,0 +1,8 @@
+fib: 1 55 6765
+hanoi(5): 31 moves
+gcd 12, power 243
+op0: 16  op1: 8  op2: 48  
+nested calls: 21 12
+varargs: 6 150 3.00
+overloading: 16 15 3.14
+static: 3

@@ -1,0 +1,12 @@
+argc = 5
+argv[1] = 12
+argv[2] = 30
+argv[3] = abc
+argv[4] = 8
+sum of arguments = 50
+squares: 4 16 81
+calloc: 0.0 0.0
+list: 40 30 20 10
+malloc int: 42
+sprintf: report-7-3.14 (13 chars)
+sscanf read 2 values: 7 3

@@ -1,0 +1,205 @@
+# Three Address Code generated from test06_functions.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== GLOBAL / STATIC DATA ===
+    name              kind    type                  width  initial value
+    counter.calls     static  int                   4      0
+
+=== FUNCTION int counter() ===
+  symbol table:
+    name          kind   type                  width  offset
+    t1            temp   int                   4      0
+    frame size: 4 bytes
+  code:
+     1:  t1 = counter.calls + 1
+     2:  counter.calls = t1
+     3:  return counter.calls
+
+=== FUNCTION int fib(int n) ===
+  symbol table:
+    name          kind   type                  width  offset
+    n             param  int                   4      0
+    t1            temp   int                   4      4
+    t2            temp   int                   4      8
+    t3            temp   int                   4      12
+    t4            temp   int                   4      16
+    t5            temp   int                   4      20
+    frame size: 24 bytes
+  code:
+     1:  if n < 2 goto 3
+     2:  goto 4
+     3:  return n
+     4:  t1 = n - 1
+     5:  param t1
+     6:  t2 = call fib, 1
+     7:  t3 = n - 2
+     8:  param t3
+     9:  t4 = call fib, 1
+    10:  t5 = t2 + t4
+    11:  return t5
+
+=== FUNCTION float average(int a, int b) ===
+  symbol table:
+    name          kind   type                  width  offset
+    a             param  int                   4      0
+    b             param  int                   4      4
+    t1            temp   int                   4      8
+    t2            temp   float                 4      12
+    t3            temp   float                 4      16
+    frame size: 20 bytes
+  code:
+     1:  t1 = a + b
+     2:  t2 = (float) t1
+     3:  t3 = t2 / 2.0
+     4:  return t3
+
+=== FUNCTION int apply(int x, int y) ===
+  symbol table:
+    name          kind   type                  width  offset
+    x             param  int                   4      0
+    y             param  int                   4      4
+    t1            temp   int                   4      8
+    frame size: 12 bytes
+  code:
+     1:  param x
+     2:  param y
+     3:  t1 = call power, 2
+     4:  return t1
+
+=== FUNCTION void report(int value) ===
+  symbol table:
+    name          kind   type                  width  offset
+    value         param  int                   4      0
+    t1            temp   int                   4      4
+    frame size: 8 bytes
+  code:
+     1:  param "value = %d\n"
+     2:  param value
+     3:  t1 = call printf, 2
+     4:  return
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    n             local  int                   4      0
+    t1            temp   int*                  4      4
+    t2            temp   int                   4      8
+    r             local  int                   4      12
+    t3            temp   int                   4      16
+    t4            temp   int                   4      20
+    avg           local  float                 4      24
+    t5            temp   float                 4      28
+    t6            temp   int                   4      32
+    t7            temp   int                   4      36
+    t8            temp   int                   4      40
+    t9            temp   int                   4      44
+    t10           temp   int                   4      48
+    t11           temp   int                   4      52
+    name          local  char[20]              20     56
+    t12           temp   char*                 4      76
+    t13           temp   char*                 4      80
+    t14           temp   char*                 4      84
+    t15           temp   int                   4      88
+    t16           temp   int                   4      92
+    t17           temp   char*                 4      96
+    t18           temp   int                   4      100
+    t19           temp   int                   4      104
+    t20           temp   int                   4      108
+    t21           temp   double                8      112
+    t22           temp   int                   4      120
+    frame size: 124 bytes
+  code:
+     1:  t1 = &n
+     2:  param "%d"
+     3:  param t1
+     4:  t2 = call scanf, 2
+     5:  param n
+     6:  t3 = call fib, 1
+     7:  param 2
+     8:  param t3
+     9:  t4 = call power, 2
+    10:  r = t4
+    11:  param r
+    12:  param n
+    13:  t5 = call average, 2
+    14:  avg = t5
+    15:  param 3
+    16:  param 2
+    17:  t6 = call power, 2
+    18:  t7 = r + t6
+    19:  param 2
+    20:  param 2
+    21:  t8 = call apply, 2
+    22:  t9 = t7 + t8
+    23:  r = t9
+    24:  t10 = call counter, 0
+    25:  t11 = r + t10
+    26:  param t11
+    27:  call report, 1
+    28:  name[0] = 't'
+    29:  name[1] = 'h'
+    30:  name[2] = 'r'
+    31:  name[3] = 'e'
+    32:  name[4] = 'e'
+    33:  name[5] = '\0'
+    34:  name[6] = 0
+    35:  name[7] = 0
+    36:  name[8] = 0
+    37:  name[9] = 0
+    38:  name[10] = 0
+    39:  name[11] = 0
+    40:  name[12] = 0
+    41:  name[13] = 0
+    42:  name[14] = 0
+    43:  name[15] = 0
+    44:  name[16] = 0
+    45:  name[17] = 0
+    46:  name[18] = 0
+    47:  name[19] = 0
+    48:  t12 = &name
+    49:  param t12
+    50:  param " address"
+    51:  t13 = call strcat, 2
+    52:  t14 = &name
+    53:  param t14
+    54:  t15 = call strlen, 1
+    55:  if r > t15 goto 57
+    56:  goto 59
+    57:  t16 = r
+    58:  goto 63
+    59:  t17 = &name
+    60:  param t17
+    61:  t18 = call strlen, 1
+    62:  t16 = t18
+    63:  param -2
+    64:  t19 = call abs, 1
+    65:  t20 = t16 + t19
+    66:  r = t20
+    67:  t21 = (double) avg
+    68:  param "%d %f\n"
+    69:  param r
+    70:  param t21
+    71:  t22 = call printf, 3
+    72:  return 0
+
+=== FUNCTION int power(int base, int exp) ===
+  symbol table:
+    name          kind   type                  width  offset
+    base          param  int                   4      0
+    exp           param  int                   4      4
+    result        local  int                   4      8
+    t1            temp   int                   4      12
+    t2            temp   int                   4      16
+    frame size: 20 bytes
+  code:
+     1:  result = 1
+     2:  if exp > 0 goto 4
+     3:  goto 9
+     4:  t1 = result * base
+     5:  result = t1
+     6:  t2 = exp - 1
+     7:  exp = t2
+     8:  goto 2
+     9:  return result
+

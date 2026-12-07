@@ -1,0 +1,123 @@
+# Three Address Code generated from test08_structs_typedef.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== RECORD LAYOUTS ===
+struct Node   (size 8, align 4)
+    data          int                   offset   0
+    next          struct Node*          offset   4
+struct Point   (size 8, align 4)
+    x             int                   offset   0
+    y             int                   offset   4
+struct Rect   (size 20, align 4)
+    corner        struct Point          offset   0
+    width         int                   offset   8
+    height        int                   offset  12
+    kind          int                   offset  16
+union Value   (size 4, align 4)
+    i             int                   offset   0
+    f             float                 offset   0
+    c             char                  offset   0
+
+=== GLOBAL / STATIC DATA ===
+    name              kind    type                  width  initial value
+    freeList          global  struct Node*          4      0
+    limit             global  int                   4      100
+    limitPtr          global  int*                  4      &limit
+
+=== FUNCTION int area(struct Rect* r) ===
+  symbol table:
+    name          kind   type                  width  offset
+    r             param  struct Rect*          4      0
+    t1            temp   int*                  4      4
+    t2            temp   int                   4      8
+    t3            temp   int*                  4      12
+    t4            temp   int                   4      16
+    t5            temp   int                   4      20
+    frame size: 24 bytes
+  code:
+     1:  t1 = r + 8
+     2:  t2 = *t1
+     3:  t3 = r + 12
+     4:  t4 = *t3
+     5:  t5 = t2 * t4
+     6:  return t5
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    box           local  struct Rect           20     0
+    pts           local  struct Point[3]       24     20
+    v             local  union Value           4      44
+    a             local  struct Node           8      48
+    b             local  struct Node           8      56
+    walk          local  struct Node*          4      64
+    t1            temp   int                   4      68
+    t2            temp   int                   4      72
+    t3            temp   int                   4      76
+    t4            temp   int                   4      80
+    t5            temp   struct Node*          4      84
+    t6            temp   struct Node*          4      88
+    t7            temp   struct Node**         4      92
+    t8            temp   struct Node*          4      96
+    level         local  unsigned char         1      100
+    t9            temp   int                   4      104
+    t10           temp   unsigned char         1      108
+    t11           temp   struct Rect*          4      112
+    t12           temp   int                   4      116
+    t13           temp   int                   4      120
+    t14           temp   int                   4      124
+    t15           temp   int                   4      128
+    t16           temp   int                   4      132
+    t17           temp   int                   4      136
+    t18           temp   int                   4      140
+    t19           temp   int                   4      144
+    t20           temp   int                   4      148
+    t21           temp   int                   4      152
+    frame size: 156 bytes
+  code:
+     1:  box[0] = 1
+     2:  box[4] = 2
+     3:  box[8] = 4
+     4:  box[12] = 5
+     5:  box[16] = 4
+     6:  t1 = box[0]
+     7:  t2 = t1 + 10
+     8:  pts[16] = t2
+     9:  t3 = pts[16]
+    10:  t4 = t3 * 2
+    11:  pts[20] = t4
+    12:  v[0] = 2.5
+    13:  v[0] = 7
+    14:  a[0] = 1
+    15:  t5 = &b
+    16:  a[4] = t5
+    17:  b[0] = 2
+    18:  b[4] = 0
+    19:  t6 = &a
+    20:  walk = t6
+    21:  t7 = walk + 4
+    22:  t8 = *t7
+    23:  *t8 = 3
+    24:  level = 250
+    25:  t9 = level + 10
+    26:  t10 = (unsigned char) t9
+    27:  level = t10
+    28:  t11 = &box
+    29:  param t11
+    30:  t12 = call area, 1
+    31:  t13 = pts[20]
+    32:  t14 = t12 + t13
+    33:  t15 = v[0]
+    34:  t16 = t14 + t15
+    35:  t17 = *limitPtr
+    36:  t18 = t16 + t17
+    37:  t19 = t18 + level
+    38:  if freeList == 0 goto 40
+    39:  goto 42
+    40:  t20 = 1
+    41:  goto 43
+    42:  t20 = 0
+    43:  t21 = t19 + t20
+    44:  return t21
+

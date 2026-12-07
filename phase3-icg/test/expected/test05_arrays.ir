@@ -1,0 +1,102 @@
+# Three Address Code generated from test05_arrays.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== FUNCTION int main() ===
+  symbol table:
+    name          kind   type                  width  offset
+    a             local  int[5]                20     0
+    m             local  int[3][4]             48     20
+    cube          local  int[2][2][2]          32     68
+    word          local  char[4]               4      100
+    letters       local  char[3]               3      104
+    joined        local  char[5]               5      107
+    pair          local  int                   4      112
+    i             local  int                   4      116
+    j             local  int                   4      120
+    sum           local  int                   4      124
+    t1            temp   int                   4      128
+    t2            temp   int                   4      132
+    t3            temp   int                   4      136
+    t4            temp   int                   4      140
+    t5            temp   int                   4      144
+    t6            temp   int                   4      148
+    t7            temp   int                   4      152
+    t8            temp   int                   4      156
+    t9            temp   int                   4      160
+    t10           temp   int                   4      164
+    t11           temp   int                   4      168
+    t12           temp   char                  1      172
+    t13           temp   int                   4      176
+    t14           temp   int                   4      180
+    t15           temp   int                   4      184
+    t16           temp   int                   4      188
+    t17           temp   int                   4      192
+    t18           temp   int                   4      196
+    t19           temp   int                   4      200
+    t20           temp   int                   4      204
+    t21           temp   int                   4      208
+    frame size: 212 bytes
+  code:
+     1:  a[0] = 1
+     2:  a[4] = 2
+     3:  a[8] = 3
+     4:  a[12] = 0
+     5:  a[16] = 0
+     6:  word[0] = 'a'
+     7:  word[1] = 'b'
+     8:  word[2] = 'c'
+     9:  word[3] = '\0'
+    10:  letters[0] = 'x'
+    11:  letters[1] = 'y'
+    12:  letters[2] = 'z'
+    13:  joined[0] = 'a'
+    14:  joined[1] = 'b'
+    15:  joined[2] = 'c'
+    16:  joined[3] = 'd'
+    17:  joined[4] = '\0'
+    18:  pair = 24930
+    19:  sum = 0
+    20:  i = 0
+    21:  if i < 5 goto 23
+    22:  goto 30
+    23:  t1 = i * 4
+    24:  t2 = a[t1]
+    25:  t3 = sum + t2
+    26:  sum = t3
+    27:  t4 = i + 1
+    28:  i = t4
+    29:  goto 21
+    30:  i = 0
+    31:  if i < 3 goto 33
+    32:  goto 47
+    33:  j = 0
+    34:  if j < 4 goto 36
+    35:  goto 44
+    36:  t5 = i * 16
+    37:  t6 = j * 4
+    38:  t7 = t5 + t6
+    39:  t8 = i * j
+    40:  m[t7] = t8
+    41:  t9 = j + 1
+    42:  j = t9
+    43:  goto 34
+    44:  t10 = i + 1
+    45:  i = t10
+    46:  goto 31
+    47:  t11 = m[44]
+    48:  cube[20] = t11
+    49:  t12 = word[2]
+    50:  letters[0] = t12
+    51:  t13 = j - 1
+    52:  t14 = i - 1
+    53:  t15 = t14 * 16
+    54:  t16 = t13 * 4
+    55:  t17 = t15 + t16
+    56:  t18 = m[t17]
+    57:  t19 = sum + t18
+    58:  t20 = cube[20]
+    59:  t21 = t19 + t20
+    60:  sum = t21
+    61:  return sum
+

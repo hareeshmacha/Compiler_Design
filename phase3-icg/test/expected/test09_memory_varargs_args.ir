@@ -1,0 +1,123 @@
+# Three Address Code generated from test09_memory_varargs_args.c
+# Each function lists its symbol table (offsets in bytes from the frame base),
+# then its numbered instructions. Jump targets are instruction numbers.
+
+=== FUNCTION int total(int count, ...) ===
+  symbol table:
+    name          kind   type                  width  offset
+    count         param  int                   4      0
+    args          local  va_list               4      4
+    i             local  int                   4      8
+    sum           local  int                   4      12
+    t1            temp   int                   4      16
+    t2            temp   int                   4      20
+    t3            temp   int                   4      24
+    frame size: 28 bytes
+  code:
+     1:  sum = 0
+     2:  va_start args, count
+     3:  i = 0
+     4:  if i < count goto 6
+     5:  goto 12
+     6:  t1 = va_arg args, int
+     7:  t2 = sum + t1
+     8:  sum = t2
+     9:  t3 = i + 1
+    10:  i = t3
+    11:  goto 4
+    12:  va_end args
+    13:  return sum
+
+=== FUNCTION int main(int argc, char** argv) ===
+  symbol table:
+    name          kind   type                  width  offset
+    argc          param  int                   4      0
+    argv          param  char**                4      4
+    n             local  int                   4      8
+    i             local  int                   4      12
+    list          local  int*                  4      16
+    t1            temp   int                   4      20
+    t2            temp   void*                 4      24
+    t3            temp   int*                  4      28
+    t4            temp   int                   4      32
+    t5            temp   int*                  4      36
+    t6            temp   int                   4      40
+    t7            temp   int                   4      44
+    vals          local  double*               4      48
+    t8            temp   void*                 4      52
+    t9            temp   double*               4      56
+    t10           temp   double*               4      60
+    t11           temp   int                   4      64
+    t12           temp   int                   4      68
+    t13           temp   void*                 4      72
+    t14           temp   int*                  4      76
+    t15           temp   char**                4      80
+    t16           temp   char*                 4      84
+    t17           temp   int                   4      88
+    t18           temp   int*                  4      92
+    t19           temp   int                   4      96
+    t20           temp   int*                  4      100
+    t21           temp   int                   4      104
+    t22           temp   int*                  4      108
+    t23           temp   int                   4      112
+    t24           temp   int                   4      116
+    t25           temp   int                   4      120
+    frame size: 124 bytes
+  code:
+     1:  n = 5
+     2:  t1 = n * 4
+     3:  param t1
+     4:  t2 = call malloc, 1
+     5:  t3 = (int*) t2
+     6:  list = t3
+     7:  i = 0
+     8:  if i < n goto 10
+     9:  goto 17
+    10:  t4 = i * 4
+    11:  t5 = list + t4
+    12:  t6 = i * i
+    13:  *t5 = t6
+    14:  t7 = i + 1
+    15:  i = t7
+    16:  goto 8
+    17:  param n
+    18:  param 8
+    19:  t8 = call calloc, 2
+    20:  t9 = (double*) t8
+    21:  vals = t9
+    22:  t10 = vals + 8
+    23:  *t10 = 3.5
+    24:  t11 = 2 * n
+    25:  t12 = t11 * 4
+    26:  param list
+    27:  param t12
+    28:  t13 = call realloc, 2
+    29:  t14 = (int*) t13
+    30:  list = t14
+    31:  if argc > 1 goto 33
+    32:  goto 38
+    33:  t15 = argv + 4
+    34:  t16 = *t15
+    35:  param "first argument: %s\n"
+    36:  param t16
+    37:  t17 = call printf, 2
+    38:  t18 = list + 4
+    39:  t19 = *t18
+    40:  t20 = list + 8
+    41:  t21 = *t20
+    42:  t22 = list + 12
+    43:  t23 = *t22
+    44:  param 3
+    45:  param t19
+    46:  param t21
+    47:  param t23
+    48:  t24 = call total, 4
+    49:  param "%d\n"
+    50:  param t24
+    51:  t25 = call printf, 2
+    52:  param list
+    53:  call free, 1
+    54:  param vals
+    55:  call free, 1
+    56:  return 0
+

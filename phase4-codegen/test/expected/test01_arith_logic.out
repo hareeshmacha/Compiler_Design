@@ -1,0 +1,15 @@
++ - * / %: 12 22 -85 -3 2
+negative division: -3 -2 -3 2
+bitwise: 1 19 18 -18 136 -3
+relational: 0 1 1 0 1 0
+logical: 1 0 1 0
+compound: 3
+compound bits: 25
+inc/dec: 5 7 7 5 5
+ternary 100, comma 42
+short-circuit ok, calls = 0
+char: C 7 c
+unsigned: 4000000000 205032704 1333333333 1
+unsigned shift: 250000000, signed shift: -18435456
+casts: 3.50 9 -9 44
+bool: 1 0
